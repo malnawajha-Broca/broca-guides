@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل المهندسين في منصة بروكا بُعد</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* أدلة منصة بروكا بُعد — عمود قراءة واحد، غلاف داكن بلون العلامة، ورسوم مبنية من مكوّنات لا من صور */
+:root {
+  --bg: #f6f6f6; --card: #ffffff; --fg: #171717; --muted: #5d5d66; --line: #e2e2e6;
+  --brand: #fe6e03; --brand-ink: #a84600; --brand-soft: #fff1e4;
+  --cover: #101018; --cover-fg: #f6f6f6; --cover-muted: #b9b9c6; --cover-line: #2c2c38;
+  --ok: #0a7d55; --ok-soft: #e3f5ec; --danger: #b91c1c; --danger-soft: #fdecec;
+  --info: #104e64; --info-soft: #e5f1f5; --warn: #8a5a00; --warn-soft: #fff5d6;
+  --s-gray: #6b7280; --s-blue: #2563eb; --s-indigo: #4f46e5; --s-green: #15803d; --s-red: #dc2626; --s-amber: #b45309;
+  --font: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101018; --card: #1a1a25; --fg: #f1f1f4; --muted: #a9a9b6; --line: #2f2f3c;
+    --brand: #ff8a33; --brand-ink: #ffa45e; --brand-soft: #2c1d11;
+    --cover: #07070c; --cover-fg: #f6f6f6; --cover-muted: #b9b9c6; --cover-line: #2c2c38;
+    --ok: #4cc99b; --ok-soft: #10261e; --danger: #ff8080; --danger-soft: #2b1517;
+    --info: #7cc4dc; --info-soft: #10232b; --warn: #f0c14b; --warn-soft: #2a2210;
+    --s-gray: #7d8492; --s-blue: #3b82f6; --s-indigo: #6366f1; --s-green: #16a34a; --s-red: #dc2626; --s-amber: #c2710c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101018; --card: #1a1a25; --fg: #f1f1f4; --muted: #a9a9b6; --line: #2f2f3c;
+  --brand: #ff8a33; --brand-ink: #ffa45e; --brand-soft: #2c1d11;
+  --cover: #07070c; --cover-fg: #f6f6f6; --cover-muted: #b9b9c6; --cover-line: #2c2c38;
+  --ok: #4cc99b; --ok-soft: #10261e; --danger: #ff8080; --danger-soft: #2b1517;
+  --info: #7cc4dc; --info-soft: #10232b; --warn: #f0c14b; --warn-soft: #2a2210;
+  --s-gray: #7d8492; --s-blue: #3b82f6; --s-indigo: #6366f1; --s-green: #16a34a; --s-red: #dc2626; --s-amber: #c2710c;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.85; }
+.guide { direction: rtl; text-align: right; }
+.wrap { max-width: 980px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--brand-ink); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, h4 { text-wrap: balance; line-height: 1.4; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding-inline-start: 1.3em; }
+.num, td.num { font-variant-numeric: tabular-nums; }
+
+/* شريط التنقل بين الأدلة */
+.topnav { background: var(--cover); border-bottom: 1px solid var(--cover-line); }
+.topnav .wrap { display: flex; flex-wrap: wrap; gap: 4px 6px; padding-block: 10px; align-items: center; }
+.topnav a { color: var(--cover-muted); text-decoration: none; font-size: .86rem; padding: 4px 11px; border-radius: 999px; }
+.topnav a:hover { color: var(--cover-fg); background: var(--cover-line); }
+.topnav a[aria-current="page"] { background: var(--brand); color: #101018; font-weight: 700; }
+
+/* الغلاف */
+.cover { background: var(--cover); color: var(--cover-fg); }
+.cover .wrap { padding-block: 40px 44px; display: grid; gap: 18px; }
+.cover img { height: 38px; width: auto; justify-self: start; }
+.cover .eyebrow { color: var(--brand); font-weight: 700; font-size: .95rem; }
+.cover h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); font-weight: 700; }
+.cover .lead { color: var(--cover-muted); max-width: 62ch; font-size: 1.06rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 6px; }
+.facts div { border: 1px solid var(--cover-line); border-radius: var(--radius); padding: 10px 14px; }
+.facts b { display: block; color: var(--brand); font-size: .8rem; font-weight: 700; }
+.facts span { font-size: .95rem; }
+
+/* الفهرس */
+.toc { padding-block: 22px 4px; }
+.toc h2 { font-size: .9rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.toc ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 10px; counter-reset: toc; }
+.toc li { counter-increment: toc; min-width: 0; }
+.toc a { display: flex; gap: 8px; align-items: baseline; text-decoration: none; color: var(--fg); padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: .92rem; }
+.toc a::before { content: counter(toc); color: var(--brand-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.toc a:hover { border-color: var(--brand); }
+
+/* الأقسام */
+main { padding-block: 8px 48px; display: grid; gap: 34px; }
+section { display: grid; gap: 16px; min-width: 0; scroll-margin-top: 12px; }
+section > h2 { font-size: 1.5rem; font-weight: 700; padding-top: 22px; border-top: 3px solid var(--fg); display: flex; gap: 12px; align-items: baseline; }
+section > h2 .n { color: var(--brand-ink); font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+h3 { font-size: 1.14rem; font-weight: 700; margin-top: 8px; }
+h4 { font-size: 1rem; font-weight: 700; }
+.sub { color: var(--muted); max-width: 70ch; }
+.prose { max-width: 72ch; display: grid; gap: 10px; }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figcaption { color: var(--muted); font-size: .86rem; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+.scroll { overflow-x: auto; }
+
+/* مسار خطوات: صناديق مرقّمة بينها أسهم */
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px 24px; counter-reset: step; }
+.flow > li { counter-increment: step; position: relative; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 12px; display: grid; gap: 4px; align-content: start; }
+.flow > li::before { content: counter(step); width: 26px; height: 26px; border-radius: 50%; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.flow > li:not(:last-child)::after { content: "←"; position: absolute; inset-inline-end: -21px; top: 50%; transform: translateY(-50%); color: var(--brand-ink); font-size: 1.2rem; font-weight: 700; line-height: 1; }
+.flow b { font-size: .98rem; }
+.flow span { color: var(--muted); font-size: .86rem; line-height: 1.65; }
+.flow .who { justify-self: start; margin-top: 4px; }
+.flow.brand > li::before { background: var(--brand); color: #101018; }
+
+/* شارات الأدوار والحالات */
+.who, .pill { font-style: normal; display: inline-block; border-radius: 999px; padding: 1px 10px; font-size: .78rem; font-weight: 700; white-space: nowrap; line-height: 1.7; }
+.who { background: var(--brand-soft); color: var(--brand-ink); }
+.who.ceo { background: var(--fg); color: var(--bg); }
+.who.pm { background: var(--info-soft); color: var(--info); }
+.who.site { background: var(--ok-soft); color: var(--ok); }
+.who.proc { background: var(--warn-soft); color: var(--warn); }
+.who.fin { background: var(--danger-soft); color: var(--danger); }
+.who.sys { background: transparent; color: var(--muted); border: 1px dashed var(--muted); }
+.pill { color: #fff; }
+.pill.gray { background: var(--s-gray); } .pill.blue { background: var(--s-blue); } .pill.indigo { background: var(--s-indigo); }
+.pill.green { background: var(--s-green); } .pill.red { background: var(--s-red); } .pill.amber { background: var(--s-amber); }
+
+/* دورة حياة: حالات بينها أسهم معنونة */
+.life { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 6px; }
+.life .pill { font-size: .86rem; padding: 3px 14px; }
+.life .arr { display: inline-grid; justify-items: center; color: var(--muted); font-size: .76rem; line-height: 1.3; padding-inline: 4px; text-align: center; max-width: 150px; }
+.life .arr::after { content: "←"; font-size: 1.15rem; color: var(--brand-ink); font-weight: 700; line-height: 1; }
+.branch { color: var(--muted); font-size: .88rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; display: grid; gap: 4px; }
+.branch b { color: var(--fg); }
+
+/* خطوات تفصيلية عمودية */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; counter-reset: s; }
+.steps > li { counter-increment: s; position: relative; padding-inline-start: 46px; padding-bottom: 16px; display: grid; gap: 4px; }
+.steps > li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #101018; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 14px; top: 34px; bottom: 2px; width: 2px; background: var(--line); }
+.steps b { font-size: 1rem; }
+.steps span, .steps p { color: var(--muted); font-size: .93rem; }
+
+/* شبكات البطاقات */
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.card h4 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.card p, .card li { color: var(--muted); font-size: .92rem; }
+.card .q { color: var(--brand-ink); font-weight: 700; font-size: .98rem; }
+.card.dark { background: var(--cover); color: var(--cover-fg); border-color: var(--cover-line); }
+.card.dark p, .card.dark li { color: var(--cover-muted); }
+
+/* تنبيهات */
+.note { border-radius: var(--radius); padding: 12px 16px; display: grid; gap: 4px; font-size: .95rem; border: 1px solid transparent; }
+.note b { font-size: .95rem; }
+.note.tip { background: var(--ok-soft); color: var(--fg); border-color: var(--ok); }
+.note.tip b { color: var(--ok); }
+.note.warn { background: var(--danger-soft); border-color: var(--danger); }
+.note.warn b { color: var(--danger); }
+.note.info { background: var(--info-soft); border-color: var(--info); }
+.note.info b { color: var(--info); }
+.note.rule { background: var(--brand-soft); border-color: var(--brand); }
+.note.rule b { color: var(--brand-ink); }
+
+/* افعل ولا تفعل */
+.dodont { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.dodont > div { border-radius: var(--radius); padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--ok); }
+.dodont > div.no { border-top-color: var(--danger); }
+.dodont h4 { margin-bottom: 6px; color: var(--ok); }
+.dodont .no h4 { color: var(--danger); }
+.dodont li { font-size: .93rem; margin-bottom: 4px; }
+
+/* جداول */
+table { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--card); }
+.tbl { border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; background: var(--card); }
+th, td { text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--fg); color: var(--bg); font-weight: 700; font-size: .86rem; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; }
+td.c, th.c { text-align: center; }
+.yes { color: var(--ok); font-weight: 700; } .no-x { color: var(--danger); font-weight: 700; } .part { color: var(--warn); font-weight: 700; }
+
+/* رسم الشاشة: مساحة الموظفين */
+.mock { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); display: grid; grid-template-columns: 190px 1fr; min-width: 0; }
+.mock .side { background: var(--cover); color: var(--cover-muted); padding: 12px; font-size: .8rem; display: grid; gap: 10px; align-content: start; }
+.mock .side strong { color: var(--brand); font-size: .72rem; display: block; margin-bottom: 2px; }
+.mock .side span { display: block; padding: 2px 8px; border-radius: 6px; line-height: 1.7; }
+.mock .side span.on { background: var(--brand); color: #101018; font-weight: 700; }
+.mock .side span.dim { opacity: .45; }
+.mock .main { padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.mock .bar { font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); display: grid; gap: 2px; }
+.tile b { font-size: 1.25rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
+:where(.tile) span { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+.tile .pill { color: #fff; }
+.rows { display: grid; gap: 6px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: .84rem; background: var(--bg); }
+.btn { display: inline-block; background: var(--brand); color: #101018; font-weight: 700; font-size: .76rem; padding: 2px 12px; border-radius: 6px; white-space: nowrap; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; font-size: .78rem; }
+.tabs span { padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+.tabs span.on { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 700; }
+
+/* رسم الجوال */
+.phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.phones > div { display: flex; flex-direction: column; min-width: 0; }
+.phones > div > .phone { flex: 1; }
+.phone { border: 3px solid var(--fg); border-radius: 22px; padding: 12px 10px 14px; background: var(--card); display: grid; gap: 8px; align-content: start; min-height: 250px; }
+.phone::before { content: ""; width: 44px; height: 5px; border-radius: 3px; background: var(--line); justify-self: center; }
+.phone h5 { margin: 0; font-size: .82rem; color: var(--brand-ink); }
+.phone .f { border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; font-size: .78rem; background: var(--bg); line-height: 1.6; }
+.phone .f small { display: block; color: var(--muted); font-size: .68rem; }
+.phone .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.phone .shots i { aspect-ratio: 1; border-radius: 5px; background: var(--line); display: block; }
+.phone .btn { text-align: center; padding: 5px; font-size: .8rem; margin-top: auto; }
+.phone .strip { background: var(--warn-soft); color: var(--warn); font-size: .7rem; border-radius: 6px; padding: 3px 8px; font-weight: 700; }
+.cap { text-align: center; font-size: .82rem; color: var(--muted); margin-top: 4px; }
+
+/* بوابة العميل */
+.portal { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); min-width: 0; }
+.portal .top { background: var(--cover); color: var(--cover-muted); display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 9px 14px; font-size: .82rem; }
+.portal .top span.on { color: var(--brand); font-weight: 700; }
+.portal .body { padding: 14px; display: grid; gap: 10px; }
+
+/* شريط التقدم */
+.prog { display: grid; gap: 4px; }
+.prog .track { position: relative; height: 14px; border-radius: 7px; background: var(--line); }
+.prog .fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 7px; background: var(--brand); }
+.prog .plan { position: absolute; inset-block: -5px; width: 3px; background: var(--fg); border-radius: 2px; }
+.prog .lbl { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); flex-wrap: wrap; gap: 4px 12px; }
+.prog .lbl b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+/* شجرة الهيكل */
+.tree { display: grid; gap: 6px; font-size: .92rem; }
+.tree .lv { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--card); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.tree .l1 { background: var(--cover); color: var(--cover-fg); border-color: var(--cover-line); font-weight: 700; }
+.tree .l2 { margin-inline-start: 22px; border-inline-start: 4px solid var(--brand); font-weight: 700; }
+.tree .l3 { margin-inline-start: 44px; border-inline-start: 4px solid var(--info); }
+.tree .l4 { margin-inline-start: 66px; border-inline-start: 4px solid var(--s-gray); }
+.tree small { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.tree .l1 small { color: var(--cover-muted); }
+
+/* شجرة قرار */
+.decide { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; counter-reset: d; }
+.decide li { counter-increment: d; display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-size: .92rem; }
+.decide li::before { content: counter(d); color: var(--brand-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* رسم المحور */
+.hub { width: 100%; height: auto; max-width: 760px; margin-inline: auto; display: block; }
+.hub .ln { stroke: var(--line); stroke-width: 2; fill: none; }
+.hub .node { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.hub .core { fill: var(--brand); stroke: none; }
+.hub text { font-family: var(--font); fill: var(--fg); font-size: 15px; font-weight: 700; text-anchor: middle; }
+.hub text.s { font-size: 11.5px; font-weight: 400; fill: var(--muted); }
+.hub text.c { fill: #101018; font-size: 20px; }
+
+/* أسئلة شائعة ومسرد */
+.faq { display: grid; gap: 10px; }
+.faq div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; display: grid; gap: 4px; }
+.faq b::before { content: "س: "; color: var(--brand-ink); }
+.faq p { color: var(--muted); font-size: .94rem; }
+.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 14px; margin: 0; }
+.gloss div { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.gloss dt { font-weight: 700; }
+.gloss dd { margin: 0; color: var(--muted); font-size: .92rem; }
+
+/* فهرس الأدلة */
+.guides { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.guides a { text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 8px; align-content: start; }
+.guides a:hover { border-color: var(--brand); }
+.guides .k { color: var(--brand-ink); font-weight: 700; font-size: .82rem; }
+.guides h3 { margin: 0; font-size: 1.2rem; }
+.guides p { color: var(--muted); font-size: .92rem; }
+.guides .go { font-weight: 700; color: var(--brand-ink); font-size: .9rem; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+footer .wrap { padding-block: 18px 28px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .flow { grid-template-columns: 1fr; gap: 26px; }
+  .flow > li:not(:last-child)::after { content: "↓"; inset-inline-end: auto; inset-inline-start: 50%; top: auto; bottom: -24px; transform: none; }
+  .life { flex-direction: column; align-items: flex-start; }
+  .life .arr { grid-auto-flow: column; gap: 8px; max-width: none; align-items: center; }
+  .life .arr::after { content: "↓"; }
+  .mock { grid-template-columns: 1fr; }
+  .mock .side { grid-template-columns: repeat(2, 1fr); }
+  .tree .l2 { margin-inline-start: 10px; } .tree .l3 { margin-inline-start: 20px; } .tree .l4 { margin-inline-start: 30px; }
+  .decide li { grid-template-columns: 22px 1fr; }
+  .decide li .pill { grid-column: 2; justify-self: start; }
+}
+
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] { color-scheme: light; --bg: #ffffff; --card: #ffffff; --fg: #171717; --muted: #4d4d55; --line: #d5d5da; --brand: #fe6e03; --brand-ink: #a84600; --brand-soft: #fff1e4; --cover: #101018; --cover-fg: #f6f6f6; --cover-muted: #c9c9d3; --cover-line: #2c2c38; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 11.5pt; }
+  .topnav { display: none; }
+  section > h2 { break-after: avoid; }
+  h3, h4 { break-after: avoid; }
+  .flow > li, .card, .note, .panel, .mock, .phone, .portal, .faq div, .steps > li, tr, .tree, .decide li, figure { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  @page { size: A4; margin: 14mm 12mm; }
+}
+
+</style>
+</head>
+<body>
+<div class="guide" lang="ar" dir="rtl"><nav class="topnav" aria-label="الأدلة"><div class="wrap"><a href="index.html">الفهرس</a><a href="platform.html">المنصة كاملة</a><a href="president.html">الرئيس</a><a href="coordinator.html">المنسق الإداري</a><a href="engineers.html" aria-current="page">المهندسون</a><a href="client.html">العميل</a><a href="team.html">باقي المستخدمين</a></div></nav><header class="cover"><div class="wrap">
+  <img src="data:image/png;base64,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" alt="شعار بروكا بُعد">
+  <div class="eyebrow">دليل المهندسين · مهندس الموقع والمشرف</div>
+  <h1>وثّق عملك من الموقع في دقيقة</h1>
+  <p class="lead">كل ما تنجزه في الموقع يدخل المنصة من جوالك: الكمية والصور والعوائق وطلبات المواد واستلام التوريد. من تحديثاتك تُحسب نسبة إنجاز المشروع التي يراها الرئيس والعميل.</p>
+  <div class="facts">
+    <div><b>صفحتك الأولى</b><span>«عملي»: بنودك وما أُعيد إليك</span></div>
+    <div><b>جهازك</b><span>الجوال، ويعمل دون اتصال</span></div>
+    <div><b>ما تراه</b><span>المشاريع المسندة إليك فقط</span></div>
+  </div>
+</div></header>
+<nav class="toc wrap" aria-label="محتويات الدليل"><h2>محتويات الدليل</h2><ol><li><a href="#role">دورك في المنصة</a></li><li><a href="#home">صفحة «عملي»</a></li><li><a href="#update">تحديث جديد في أربع خطوات</a></li><li><a href="#methods">ماذا تدخل بحسب نوع البند</a></li><li><a href="#after">ماذا يحدث بعد الإرسال</a></li><li><a href="#offline">العمل دون اتصال</a></li><li><a href="#blocker">عائق جديد</a></li><li><a href="#mr">طلب مواد</a></li><li><a href="#delivery">استلام توريد</a></li><li><a href="#photos">صور تنفع</a></li><li><a href="#account">حسابك</a></li><li><a href="#faq">أسئلة شائعة</a></li></ol></nav>
+<main class="wrap">
+
+<section>
+  <h2 id="role"><span class="n">01</span><span>دورك في المنصة</span></h2>
+  <div class="grid">
+    <div class="card"><h4>ما تفعله</h4><ul><li>ترفع تحديث الموقع بالكمية والصور.</li><li>تسجل العوائق فور ظهورها.</li><li>تطلب المواد التي يحتاجها بندك.</li><li>تسجل استلام التوريد عند وصوله.</li></ul></div>
+    <div class="card"><h4>ما لا تراه</h4><ul><li>المشاريع غير المسندة إليك.</li><li>الأسعار وقيم العقود. ترى أمر الشراء دون أسعار.</li><li>بيانات العملاء والدفعات.</li></ul></div>
+    <div class="card"><h4>من يكمل بعدك</h4><ul><li>مدير المشروع يراجع تحديثك ويعتمده.</li><li>مدير المشروع يعتمد طلب المواد.</li><li>المشتريات تطلب العروض وتصدر أمر الشراء.</li></ul></div>
+  </div>
+  <div class="note rule"><b>القاعدة الأولى</b><span>تحديثك نسبة مقترحة حتى يعتمده مدير المشروع. بعد الإرسال لا تتغير نسبة المشروع، وتتغير عند الاعتماد.</span></div>
+</section>
+
+<section>
+  <h2 id="home"><span class="n">02</span><span>صفحة «عملي»</span></h2>
+  <p class="sub">أول ما يظهر لك بعد الدخول. منها تبدأ كل مهامك.</p>
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <h5>عملي</h5>
+        <div class="f"><small>بنودي</small>صب القواعد · الأساسات<br><span class="btn" style="font-size:.7rem">تحديث جديد</span></div>
+        <div class="f"><small>بنودي</small>حدادة الأعمدة · الهيكل<br><span class="btn" style="font-size:.7rem">تحديث جديد</span></div>
+        <div class="f"><small>تحديثات أُعيدت لي للتصحيح</small>الحفر · ملاحظة المدير<br><span class="btn ghost" style="font-size:.7rem">تصحيح</span></div>
+        <div class="f"><small>آخر التنبيهات</small>اعتُمد تحديثك</div>
+      </div>
+      <p class="cap">رسم توضيحي لصفحة «عملي» على الجوال</p>
+    </div>
+    <div class="card" style="align-self:start">
+      <h4>ما في الصفحة</h4>
+      <ul>
+        <li><b>بنودي:</b> البنود المسندة إليك، وبجانب كل بند زر «تحديث جديد».</li>
+        <li><b>تحديثات أُعيدت لي للتصحيح:</b> ما أعاده المدير مع ملاحظته.</li>
+        <li><b>مشاريعي:</b> المشاريع التي أنت في فريقها.</li>
+        <li><b>عوائق مفتوحة:</b> عددها في مشاريعك.</li>
+        <li><b>آخر التنبيهات:</b> ما اعتُمد وما أُعيد.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 id="update"><span class="n">03</span><span>تحديث جديد في أربع خطوات</span></h2>
+  <p class="sub">اضغط «تحديث جديد» بجانب البند في «عملي»، أو من تبويب «التحديثات» في المشروع.</p>
+  <div class="phones">
+    <div><div class="phone"><h5>1 · البند</h5><div class="f"><small>المشروع</small>فيلا سكنية</div><div class="f"><small>البند</small>صب القواعد</div><div class="f"><small>المستهدف</small>60 م³</div><span class="btn">التالي</span></div><p class="cap">اختر البند الذي عملت عليه</p></div>
+    <div><div class="phone"><h5>2 · الكمية والوصف</h5><div class="f"><small>الكمية المنفذة في هذا التحديث (م³)</small>12</div><div class="f"><small>الوصف</small>صب قواعد المحور أ</div><div class="f"><small>تاريخ العمل</small>اليوم</div><span class="btn">التالي</span></div><p class="cap">ما نُفّذ في هذا التحديث فقط</p></div>
+    <div><div class="phone"><h5>3 · الصور</h5><div class="shots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="f"><small>من الكاميرا أو المعرض</small>حتى 30 صورة</div><span class="btn">التالي</span></div><p class="cap">التقط أو اختر الصور</p></div>
+    <div><div class="phone"><h5>4 · المراجعة والإرسال</h5><div class="f"><small>البند</small>صب القواعد</div><div class="f"><small>الكمية</small>12 م³ · 6 صور</div><span class="btn">إرسال للمراجعة</span></div><p class="cap">راجع ثم أرسل</p></div>
+  </div>
+  <div class="grid">
+    <div class="note warn"><b>أدخل كمية اليوم لا الإجمالي</b><span>إن صببت 12 م³ اليوم فاكتب 12، حتى لو صار المجموع 42. المنصة تجمع الكميات المعتمدة وحدها. إدخال الإجمالي يحسب العمل مرتين.</span></div>
+    <div class="note info"><b>الصور تُضغط في جهازك</b><span>قبل الرفع تصغّر المنصة الصور لتُرسل بسرعة. الصورة الأصلية في جوالك لا تتغير.</span></div>
+    <div class="note tip"><b>احفظ وأكمل لاحقاً</b><span>التحديث يبقى «مسودة» حتى ترسله. المسودة تعدّلها أو تحذفها متى شئت.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 id="methods"><span class="n">04</span><span>ماذا تدخل بحسب نوع البند</span></h2>
+  <p class="sub">لكل بند أسلوب قياس حدده مدير المشروع. الخطوة الثانية تتغير بحسبه.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>أسلوب القياس</th><th>ما يظهر لك</th><th>ما تدخله</th><th>مثال</th></tr></thead>
+    <tbody>
+      <tr><td>الكميات</td><td>حقل «الكمية المنفذة في هذا التحديث» بوحدة البند</td><td>ما نُفّذ اليوم فقط</td><td>12 م³ خرسانة، 40 م² بلاط</td></tr>
+      <tr><td>المعالم</td><td>قائمة «المعالم المنجزة»</td><td>علّم المعلم الذي اكتمل</td><td>إصدار المخطط، ثم مراجعته، ثم اعتماده</td></tr>
+      <tr><td>نسبة مباشرة</td><td>حقل «النسبة المقترحة»</td><td>نسبة إنجاز البند حتى الآن بتقديرك</td><td>40%. المدير قد يعتمد أقل</td></tr>
+      <tr><td>منجز / غير منجز</td><td>اختياران: منجز، غير منجز</td><td>اختر «منجز» عند اكتمال البند كاملاً</td><td>تركيب العداد</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2 id="after"><span class="n">05</span><span>ماذا يحدث بعد الإرسال</span></h2>
+  <figure class="panel"><div class="life">
+    <span class="pill gray">مسودة</span><span class="arr">ترسل</span>
+    <span class="pill amber">مرسل</span><span class="arr">المدير يعتمد</span>
+    <span class="pill green">معتمد</span><span class="arr">المدير ينشر صوراً</span>
+    <span class="pill blue">يراه العميل</span>
+  </div>
+  <div class="branch"><span><b>يحتاج تصحيحاً:</b> المدير يعيد التحديث بملاحظة. يظهر في «عملي» تحت «تحديثات أُعيدت لي للتصحيح». اقرأ الملاحظة، عدّل، ثم أعد الإرسال.</span></div></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>حالة تحديثك</th><th>معناها</th><th>هل تعدّله؟</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill gray">مسودة</span></td><td>محفوظ عندك ولم يُرسل</td><td>نعم، وتحذفه</td></tr>
+      <tr><td><span class="pill amber">مرسل</span></td><td>عند مدير المشروع للمراجعة</td><td>لا، انتظر قراره</td></tr>
+      <tr><td><span class="pill red">يحتاج تصحيحاً</span></td><td>أُعيد إليك بملاحظة</td><td>نعم، صحّح وأعد الإرسال</td></tr>
+      <tr><td><span class="pill green">معتمد</span></td><td>دخل في نسبة الإنجاز</td><td>لا يُعدَّل ولا يُحذف</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note info"><b>أخطأت في تحديث معتمد؟</b><span>أخبر مدير المشروع. التصحيح يتم بتحديث تصحيحي جديد يمر بالدورة نفسها، فيبقى السجل كاملاً.</span></div>
+  <p class="sub">كل تحديثاتك وحالاتها في تبويب «التحديثات» من المشروع، باختيار العرض «تحديثاتي».</p>
+</section>
+
+<section>
+  <h2 id="offline"><span class="n">06</span><span>العمل دون اتصال</span></h2>
+  <p class="sub">الموقع قد يكون بلا شبكة. أكمل تحديثك كالمعتاد، والمنصة تحفظه في جوالك وترسله وحدها عند عودة الشبكة.</p>
+  <div class="phones">
+    <div><div class="phone"><span class="strip">دون اتصال · عناصر منتظرة للرفع: 2</span><h5>تحديث جديد</h5><div class="f"><small>البند</small>حدادة الأعمدة</div><div class="f"><small>الكمية</small>1.5 طن · 4 صور</div><span class="btn">إرسال للمراجعة</span></div><p class="cap">الشريط الأعلى يبيّن أنك دون اتصال وعدد المنتظر</p></div>
+    <div class="card" style="align-self:start"><h4>حالة كل تحديث محفوظ في الجهاز</h4>
+      <div class="rows">
+        <div class="row"><span>منتظر</span><span class="pill gray">ينتظر الشبكة</span></div>
+        <div class="row"><span>جارٍ الإرسال</span><span class="pill amber">لا تغلق الصفحة</span></div>
+        <div class="row"><span>أُرسل</span><span class="pill green">وصل للمدير</span></div>
+        <div class="row"><span>لم يُرسل</span><span class="pill red">يحتاج تدخلك</span></div>
+      </div>
+      <p>اضغط «التفاصيل» في الشريط لترى كل تحديث: البند والمشروع وتاريخ العمل وعدد الصور وحالته.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>إعادة المحاولة</h4><p>إن ظهر «لم يُرسل» فاقرأ السبب بجانبه ثم اضغط «إعادة المحاولة».</p></div>
+    <div class="card"><h4>حذف من الجهاز</h4><p>يحذف التحديث وصوره من جوالك ولن يُرسل. لا يظهر الزر والتحديث «جارٍ الإرسال».</p></div>
+    <div class="card"><h4>انتهت الجلسة وأنت دون اتصال</h4><p>لا تُطرد من الصفحة. يظهر تنبيه بأن التحديث محفوظ، وأن الدخول سيُطلب عند عودة الشبكة.</p></div>
+  </div>
+  <div class="note warn"><b>لا تسجّل الخروج وعندك تحديثات لم تُرسل</b><span>التحديثات المحفوظة في الجهاز تُحذف عند الخروج، وتُحذف إن دخل شخص آخر بحسابه على جوالك. انتظر حتى يظهر «أُرسلت كل التحديثات المحفوظة في الجهاز».</span></div>
+</section>
+
+<section>
+  <h2 id="blocker"><span class="n">07</span><span>عائق جديد</span></h2>
+  <p class="sub">العائق كل ما يعطل العمل: مخطط ناقص، مادة لم تصل، قرار عميل متأخر، موقع غير جاهز. سجّله فور ظهوره ولا تنتظر اجتماع الأسبوع.</p>
+  <ol class="flow">
+    <li><b>الوصف</b><span>ما المشكلة بجملة واضحة</span></li>
+    <li><b>الأثر</b><span>ما الذي توقف بسببها</span></li>
+    <li><b>الجهة المطلوبة</b><span>من يملك الحل: العميل، المشتريات، الاستشاري</span></li>
+    <li><b>صورة</b><span>تبيّن المشكلة في الموقع</span></li>
+    <li><b>إرسال</b><span>يصل مدير المشروع فوراً</span></li>
+  </ol>
+  <div class="note tip"><b>مثال جيد</b><span>الوصف: «تعارض بين مسار التكييف وكمرة السقف في الصالة». الأثر: «توقف تمديد التكييف في الدور الأرضي». الجهة: «المكتب الاستشاري».</span></div>
+</section>
+
+<section>
+  <h2 id="mr"><span class="n">08</span><span>طلب مواد</span></h2>
+  <ol class="steps">
+    <li><b>اختر البند</b><span>البند الذي تحتاج له المواد. كل طلب مربوط بمشروع وبند.</span></li>
+    <li><b>أضف الأصناف والكميات</b><span>اختر الصنف من دليل المواد. إن لم تجده فاكتبه نصاً حراً بوصف واضح ووحدة.</span></li>
+    <li><b>حدد تاريخ الحاجة والأولوية</b><span>اكتب التاريخ الذي تحتاج فيه المادة في الموقع فعلاً، لا تاريخ اليوم.</span></li>
+    <li><b>أرسل للاعتماد</b><span>يصل مدير المشروع. الطلب لا يُعدَّل بعد إرساله، فراجعه قبل الإرسال.</span></li>
+  </ol>
+  <figure class="panel"><div class="life">
+    <span class="pill gray">مسودة</span><span class="arr">ترسل</span>
+    <span class="pill amber">بانتظار الاعتماد</span><span class="arr">مدير المشروع</span>
+    <span class="pill green">معتمد</span><span class="arr">المشتريات</span>
+    <span class="pill blue">في طلب عروض</span><span class="arr">اختيار المورد</span>
+    <span class="pill indigo">صدر به أمر شراء</span>
+  </div>
+  <div class="branch"><span><b>مرفوض:</b> يعود إليك بملاحظة المدير. أنشئ طلباً جديداً بعد معالجة الملاحظة.</span></div></figure>
+  <div class="note info"><b>اطلب مبكراً</b><span>بعد اعتماد طلبك تمر المشتريات بطلب العروض والمقارنة واعتماد أمر الشراء ثم التوريد. احسب هذه المدة في «تاريخ الحاجة».</span></div>
+</section>
+
+<section>
+  <h2 id="delivery"><span class="n">09</span><span>استلام توريد</span></h2>
+  <p class="sub">عند وصول المواد إلى الموقع سجّل الاستلام في الحال. بدونه يبقى أمر الشراء مفتوحاً ويظهر «توريد متأخر».</p>
+  <ol class="flow">
+    <li><b>اختر أمر الشراء</b><span>من أوامر مشروعك المرسلة للمورد</span></li>
+    <li><b>الكميات المستلمة</b><span>ما وصل فعلاً لكل صنف، لا ما في الفاتورة</span></li>
+    <li><b>الصور</b><span>المواد وسند التسليم</span></li>
+    <li><b>ملاحظات المطابقة</b><span>نقص، تلف، اختلاف في النوع</span></li>
+    <li><b>حفظ</b><span>المتبقي يُحسب آلياً</span></li>
+  </ol>
+  <div class="grid">
+    <div class="note tip"><b>الاستلام الجزئي مقبول</b><span>إن وصل نصف الكمية فسجّل النصف. يصبح الأمر «مستلماً جزئياً» وتسجّل الباقي عند وصوله.</span></div>
+    <div class="note info"><b>لن ترى الأسعار</b><span>أمر الشراء يظهر لك بأصنافه وكمياته دون أسعار ولا إجماليات. هذا مقصود.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 id="photos"><span class="n">10</span><span>صور تنفع</span></h2>
+  <p class="sub">مدير المشروع يعتمد من الصور، والعميل يرى ما يُنشر منها. الصورة الجيدة تختصر المراجعة.</p>
+  <div class="dodont">
+    <div><h4>صوّر هكذا</h4><ul>
+      <li>لقطة عامة تبيّن مكان البند، ثم لقطة قريبة للعمل.</li>
+      <li>في الضوء، والعدسة نظيفة، والجوال ثابت.</li>
+      <li>ما يثبت الكمية: شريط القياس، عدد القواعد، منسوب الصب.</li>
+      <li>صورة قبل التغطية لكل ما سيُدفن: حديد، تمديدات، عزل.</li>
+    </ul></div>
+    <div class="no"><h4>تجنب</h4><ul>
+      <li>تصوير وثائق الهوية أو الإقامة.</li>
+      <li>تصوير أشخاص بلا حاجة. الصور للأعمال.</li>
+      <li>صور مكررة أو معتمة أو لمكان آخر.</li>
+      <li>صور قديمة من المعرض لعمل اليوم.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2 id="account"><span class="n">11</span><span>حسابك</span></h2>
+  <div class="grid">
+    <div class="card"><h4>الدخول</h4><p>بالبريد وكلمة المرور. أول مرة من رابط الدعوة في بريدك، وهو صالح 7 أيام.</p></div>
+    <div class="card"><h4>اختصار على الجوال</h4><p>من قائمة متصفح جوالك اختر «إضافة إلى الشاشة الرئيسية»، فيصبح للمنصة اختصار تفتحه بضغطة.</p></div>
+    <div class="card"><h4>الجلسة</h4><p>تنتهي بعد 30 دقيقة دون استخدام. ادخل من جديد وأكمل.</p></div>
+    <div class="card"><h4>نسيت كلمة المرور</h4><p>من صفحة الدخول اطلب رابط الاستعادة. بعد 5 محاولات خاطئة يُقفل الحساب 15 دقيقة.</p></div>
+  </div>
+  <div class="note warn"><b>حسابك لك وحدك</b><span>لا تعطِ كلمة مرورك لزميل ليرفع عنك. كل تحديث يُسجَّل باسم من رفعه.</span></div>
+</section>
+
+<section>
+  <h2 id="faq"><span class="n">12</span><span>أسئلة شائعة</span></h2>
+  <div class="faq">
+    <div><b>أرسلت التحديث ولم تتغير نسبة المشروع.</b><p>هذا طبيعي. النسبة تتغير بعد اعتماد مدير المشروع. تابع حالة التحديث في «تحديثاتي».</p></div>
+    <div><b>لا أجد البند الذي عملت عليه.</b><p>ترى البنود المسندة إليك في المشاريع التي أنت في فريقها. اطلب من مدير المشروع إسناد البند إليك.</p></div>
+    <div><b>المدير اعتمد كمية أقل مما أدخلت.</b><p>المدير يحدد «المقبول» من كل تحديث. اقرأ ملاحظته، وإن كان الباقي منفذاً فعلاً فارفعه في تحديث جديد بصور أوضح.</p></div>
+    <div><b>ظهر على البند «تجاوز الكمية».</b><p>الكمية المعتمدة تجاوزت المستهدفة. النسبة تبقى 100، ومدير المشروع يعدّل المستهدف أو يسجل تغييراً.</p></div>
+    <div><b>أكثر من 30 صورة لعمل اليوم.</b><p>الحد 30 صورة للتحديث الواحد. اختر الأوضح، أو قسّم العمل على تحديثين لبندين.</p></div>
+    <div><b>رفعت تحديثاً على بند خاطئ.</b><p>إن كان «مسودة» فاحذفه. إن كان «مرسلاً» فأخبر المدير ليعيده إليك. إن اعتُمد فالتصحيح بتحديث تصحيحي يطلبه المدير.</p></div>
+    <div><b>أنا مدير مشروع، أين دليلي؟</b><p>في «دليل باقي المستخدمين»، قسم مدير المشروع: المراجعة والاعتماد والنشر والبرنامج الزمني.</p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>منصة بروكا بُعد · أدلة الاستخدام · الإصدار الأول (R1)</span><span>الرسوم توضيحية مبسّطة، وقد يختلف شكل الشاشة الفعلي قليلاً</span></div></footer></div>
+</body>
+</html>
